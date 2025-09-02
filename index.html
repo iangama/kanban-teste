@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kanban Pro — Drag & Drop + IndexedDB</title>
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="container header">
+    <h1>Kanban Pro</h1>
+    <div class="spacer"></div>
+
+    <input id="search" class="search" type="search" placeholder="Buscar título ou #tag" aria-label="Buscar" />
+    <select id="priorityFilter" title="Filtrar prioridade">
+      <option value="all">Prioridade: Todas</option>
+      <option value="high">Alta</option>
+      <option value="med">Média</option>
+      <option value="low">Baixa</option>
+    </select>
+    <select id="dueFilter" title="Filtrar prazo">
+      <option value="all">Prazo: Todos</option>
+      <option value="overdue">Atrasadas</option>
+      <option value="soon">Próximas 72h</option>
+    </select>
+
+    <button id="addColumnBtn" class="btn">+ Coluna</button>
+    <button id="newCardBtn" class="btn primary">+ Cartão</button>
+    <button id="exportBtn" class="btn">Exportar</button>
+    <label class="btn import">Importar
+      <input id="importInput" type="file" accept="application/json" />
+    </label>
+    <button id="themeToggle" class="btn">🌗</button>
+  </header>
+
+  <main class="container board" id="board" aria-live="polite"></main>
+
+  <footer class="container footer">
+    <span id="stats"></span>
+  </footer>
+
+  <!-- Dialog de criação/edição -->
+  <dialog id="cardDialog">
+    <form method="dialog" id="cardForm" class="dialog-body">
+      <h3 id="dialogTitle">Novo cartão</h3>
+      <label>Título
+        <input id="f_title" required maxlength="140" />
+      </label>
+      <label>Descrição
+        <textarea id="f_desc" rows="5" placeholder="Detalhes, checklist, links..."></textarea>
+      </label>
+      <div class="row">
+        <label>Tags (ex.: #frontend #api)
+          <input id="f_tags" placeholder="#frontend #api" />
+        </label>
+        <label>Prioridade
+          <select id="f_priority">
+            <option value="med">Média</option>
+            <option value="high">Alta</option>
+            <option value="low">Baixa</option>
+          </select>
+        </label>
+        <label>Entrega (YYYY-MM-DD)
+          <input id="f_due" type="date" />
+        </label>
+      </div>
+      <div class="row">
+        <label>Coluna
+          <select id="f_column"></select>
+        </label>
+      </div>
+      <menu class="dialog-actions">
+        <button value="cancel" class="btn">Cancelar (Esc)</button>
+        <button id="saveCardBtn" value="default" class="btn primary">Salvar (Ctrl+Enter)</button>
+      </menu>
+      <input type="hidden" id="f_id" />
+    </form>
+  </dialog>
+
+  <!-- scripts: ORDEM IMPORTA -->
+  <script src="utils.js"></script>
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
+    }
+  </script>
+</body>
+</html>
